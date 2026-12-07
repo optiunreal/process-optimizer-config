@@ -1,0 +1,88 @@
+# Liste des jeux (un nom de process par ligne, SANS .exe). Les lignes commençant par # sont ignorées.
+# Le script recharge ce fichier automatiquement quand il est modifié (pas de redémarrage nécessaire).
+# Les jokers sont acceptés (ex: cod*).
+cod
+cod2
+cod_mw2cr
+ModernWarfare
+cod25-cod
+VALORANT-Win64-Shipping
+csgo
+cs2
+r5apex
+r5apex_dx12
+dota2
+FortniteClient-Win64-Shipping
+League of Legends
+LeagueClient
+TslGame
+GTA5
+GTA6
+javaw
+Minecraft.Windows
+Overwatch
+RocketLeague
+RainbowSix
+Wow
+RobloxPlayerBeta
+PioneerGame
+PioneerGame-Win64-Shipping
+AION
+AION2
+aion_classic
+EscapeFromTarkov
+RustClient
+eldenring
+bg3
+bg3_dx11
+Cyberpunk2077
+PathOfExile
+PathOfExile_x64
+PathOfExileSteam
+Warframe.x64
+destiny2
+Marvel-Win64-Shipping
+DeltaForceClient-Win64-Shipping
+LOSTARK
+BlackDesert64
+ffxiv_dx11
+Diablo IV
+helldivers2
+Palworld-Win64-Shipping
+HuntGame
+SoTGame
+SquadGame
+arma3_x64
+MonsterHunterWilds
+Terraria
+Stardew Valley
+GenshinImpact
+StarRail
+ZenlessZoneZero
+Hearthstone
+SC2_x64
+DeadByDaylight-Win64-Shipping
+FSD-Win64-Shipping
+FactoryGame-Win64-Shipping
+valheim
+factorio
+Lethal Company
+Phasmophobia
+Risk of Rain 2
+b1-Win64-Shipping
+Stalker2-Win64-Shipping
+DarkSoulsIII
+sekiro
+MonsterHunterWorld
+TheDivision2
+BF2042
+MCC-Win64-Shipping
+CivilizationVI
+CivilizationVI_DX12
+AoE2DE_s
+eurotrucks2
+Last Epoch
+Brawlhalla
+hollow_knight
+Hades
+Hades2

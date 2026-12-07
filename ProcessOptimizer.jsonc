@@ -1,0 +1,160 @@
+{
+  // ======================================================================
+  //  ProcessOptimizer - configuration principale (celle qui sera sur GitHub)
+  //  Les commentaires // sont autorises. Les virgules finales aussi.
+  //  Pour une adaptation propre à UN client, utiliser local.jsonc (jamais écrasé).
+  // ======================================================================
+  "schema": 1,
+  "version": "2026.12.07-1",
+
+  "settings": {
+    "enableMasks": true,          // false = plus aucun masque, priorités seulement
+    "gamePriority": "High",       // priorité des jeux (Idle/BelowNormal/Normal/AboveNormal/High)
+    "pollSeconds": 5,             // fréquence de scan des process
+    "fullscreenDetection": true,  // jeux inconnus en plein écran : priorité seulement, JAMAIS de masque
+    "logRetentionDays": 7,        // nombre de jours de logs conservés
+    "dryRun": false               // true = écrit dans le log ce qui serait fait, sans rien modifier
+  },
+
+  // Process à ne jamais toucher (vide par défaut, utile pour exclure une appli chez un client)
+  "neverTouch": [],
+
+  // Exclusions de la détection "plein écran" uniquement (navigateurs en F11, lecteurs vidéo...)
+  "fullscreenExclude": [
+    "explorer", "ApplicationFrameHost", "Discord", "chrome", "firefox", "msedge", "brave",
+    "Code", "devenv", "Spotify", "Steam", "EpicGamesLauncher", "SearchHost", "TextInputHost",
+    "vlc", "mpv", "ShellExperienceHost", "SystemSettings", "StartMenuExperienceHost"
+  ],
+
+  // ======================================================================
+  //  JEUX : nom de process SANS .exe. Jokers * et ? acceptés.
+  //  Ces jeux reçoivent la priorité élevée (settings.gamePriority).
+  //  Les masques viennent des "rules" plus bas.
+  //  Le plan d'alimentation n'est PAS géré ici : il dépend de PowerOptimizer
+  //  (Config\PowerOptimizerGames.txt), un script séparé.
+  //  ATTENTION aux jokers trop larges : "cod*" attraperait aussi "Code" (VS Code).
+  // ======================================================================
+  "games": [
+    // --- FPS / compétitifs
+    "cod", "cod2", "cod_mw2cr", "ModernWarfare", "cod25-cod",
+    "VALORANT-Win64-Shipping",
+    "csgo", "cs2",
+    "r5apex", "r5apex_dx12",
+    "FortniteClient-Win64-Shipping*",   // couvre aussi les variantes _BE / _EAC
+    "RainbowSix*",                      // RainbowSix, RainbowSix_BE, RainbowSix_Vulkan...
+    "Overwatch", "Marvel-Win64-Shipping", "TslGame", "EscapeFromTarkov", "BF2042",
+    "DeltaForceClient-Win64-Shipping", "PioneerGame", "PioneerGame-Win64-Shipping",
+    "TheDivision2", "RustClient", "SquadGame", "arma3_x64", "HuntGame", "MCC-Win64-Shipping",
+    "helldivers2", "DeadByDaylight-Win64-Shipping", "FSD-Win64-Shipping", "Phasmophobia",
+    "Lethal Company",
+
+    // --- MOBA / stratégie / cartes
+    "dota2", "League of Legends", "LeagueClient", "SC2_x64", "Hearthstone",
+    "CivilizationVI", "CivilizationVI_DX12", "AoE2DE_s",
+
+    // --- Monde ouvert / RPG / MMO
+    "GTA5", "GTA6", "Wow", "RobloxPlayerBeta", "AION", "AION2", "aion_classic",
+    "eldenring", "bg3", "bg3_dx11", "Cyberpunk2077",
+    "PathOfExile", "PathOfExile_x64", "PathOfExileSteam", "Last Epoch", "Diablo IV",
+    "Warframe.x64", "destiny2", "LOSTARK", "BlackDesert64", "ffxiv_dx11",
+    "Palworld-Win64-Shipping", "SoTGame", "MonsterHunterWilds", "MonsterHunterWorld",
+    "GenshinImpact", "StarRail", "ZenlessZoneZero",
+    "b1-Win64-Shipping", "Stalker2-Win64-Shipping", "DarkSoulsIII", "sekiro",
+
+    // --- Bac à sable / indé / simulation
+    "Minecraft.Windows", "Terraria", "Stardew Valley", "valheim", "factorio",
+    "FactoryGame-Win64-Shipping", "Risk of Rain 2", "RocketLeague", "Brawlhalla",
+    "hollow_knight", "Hades", "Hades2", "eurotrucks2",
+
+    // --- Minecraft Java : javaw seulement si la ligne de commande contient "minecraft"
+    //     (évite de traiter n'importe quelle appli Java comme un jeu)
+    { "name": "javaw", "cmdlineContains": ["minecraft"] }
+  ],
+
+  // ======================================================================
+  //  GROUPES : listes nommées, réutilisables dans les règles avec @nom
+  //  @games = la liste "games" ci-dessus
+  // ======================================================================
+  "groups": {
+    "competitive": [
+      "cod", "cod2", "cod_mw2cr", "ModernWarfare", "cod25-cod",
+      "VALORANT-Win64-Shipping", "csgo", "cs2", "r5apex", "r5apex_dx12",
+      "FortniteClient-Win64-Shipping*", "RainbowSix*", "Overwatch", "Marvel-Win64-Shipping",
+      "TslGame", "EscapeFromTarkov", "BF2042", "DeltaForceClient-Win64-Shipping",
+      "dota2", "League of Legends"
+    ],
+    // Apps qu'on met en retrait pendant qu'un jeu tourne
+    "background": [ "Discord" ]
+  },
+
+  // ======================================================================
+  //  MASQUES : "select" = quels threads, "exclude" = ce qu'on retire
+  //  type : "cpuset" (préférence, recommandé) ou "affinity" (contrainte stricte)
+  //  Sélecteurs : all, smt0 (1 thread/coeur), smt1, thread:N, core:N, llc:N,
+  //               llc:bigcache (groupe L3 le plus gros = V-Cache), llc:smallcache,
+  //               class:performance, class:efficiency (Intel hybride), ! devant = complément
+  //  Un masque qui n'a pas de sens sur un CPU (vide, identique à "tout", < minThreads)
+  //  est ignoré automatiquement, sans erreur.
+  // ======================================================================
+  "masks": {
+    "vcache":     { "type": "cpuset",   "select": "llc:bigcache" },
+    "freq-ccd":   { "type": "cpuset",   "select": "llc:smallcache" },
+    "pcores":     { "type": "cpuset",   "select": "class:performance" },
+    "ecores":     { "type": "cpuset",   "select": "class:efficiency" },
+    "no-thread0": { "type": "affinity", "select": "all", "exclude": "thread:0" },   // = ton masque "cod"
+    "no-smt":     { "type": "cpuset",   "select": "smt0" },                          // = ton masque "All no SMT"
+    "ccd0":       { "type": "cpuset",   "select": "llc:0" }
+  },
+
+  // ======================================================================
+  //  RÈGLES : lues dans l'ordre, la PREMIÈRE qui correspond à un process gagne.
+  //  when : cpu (regex sur le nom), vendor (AMD|Intel), minCores, maxCores, minThreads,
+  //         maxThreads, smt, hybrid, asymCache, minL3MB, maxL3MB
+  //  priority : optionnelle (sans elle, les jeux prennent settings.gamePriority)
+  //  onlyWhileGaming : appliqué seulement pendant un jeu, remis à l'état d'origine après
+  // ======================================================================
+  "rules": [
+    { "name": "Ryzen X3D double CCD : jeux sur le CCD V-Cache",
+      "processes": ["@games"],
+      "when": { "vendor": "AMD", "asymCache": true },
+      "mask": "vcache" },
+
+    { "name": "Intel hybride : jeux sur les P-cores",
+      "processes": ["@games"],
+      "when": { "vendor": "Intel", "hybrid": true },
+      "mask": "pcores" },
+
+    { "name": "Jeux compétitifs : évite le thread 0 (8 coeurs+ avec SMT)",
+      "processes": ["@competitive"],
+      "when": { "minCores": 8, "smt": true },
+      "mask": "no-thread0" },
+
+    // ---- À tester avant d'activer (enabled: true) ----
+    { "name": "[test] Compétitifs sans SMT",
+      "enabled": false,
+      "processes": ["@competitive"],
+      "when": { "minCores": 8, "smt": true },
+      "mask": "no-smt" },
+
+    { "name": "[test] Ryzen double CCD classique : jeux sur le CCD 0",
+      "enabled": false,
+      "processes": ["@games"],
+      "when": { "vendor": "AMD", "minCores": 12, "asymCache": false },
+      "mask": "ccd0" },
+
+    // ---- Apps de fond pendant les jeux ----
+    { "name": "Fond (Ryzen X3D double CCD) : sur le CCD fréquence",
+      "processes": ["@background"],
+      "when": { "vendor": "AMD", "asymCache": true },
+      "mask": "freq-ccd", "priority": "BelowNormal", "onlyWhileGaming": true },
+
+    { "name": "Fond (Intel hybride) : sur les E-cores",
+      "processes": ["@background"],
+      "when": { "vendor": "Intel", "hybrid": true },
+      "mask": "ecores", "priority": "BelowNormal", "onlyWhileGaming": true },
+
+    { "name": "Fond : priorité basse",
+      "processes": ["@background"],
+      "priority": "BelowNormal", "onlyWhileGaming": true }
+  ]
+}
