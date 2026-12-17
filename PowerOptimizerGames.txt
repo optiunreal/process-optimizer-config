@@ -83,3 +83,16 @@ Brawlhalla
 hollow_knight
 Hades
 Hades2
+bf6
+project8
+deadlock
+Discovery
+HaloInfinite
+BattleBit
+EscapeFromTarkovArena
+ReadyOrNot-Win64-Shipping
+RDR2
+HogwartsLegacy
+Starfield
+nightreign
+FlightSimulator
